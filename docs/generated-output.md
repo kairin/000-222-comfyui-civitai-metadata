@@ -2,9 +2,11 @@
 
 [Back to the README](../README.md)
 
-![Final demo output showing an orange-sailed boat, blue mountains, and a large orange sun](assets/krea2-demo-output.png)
+| Generated starting image | Final output after both passes |
+| --- | --- |
+| [![Starting sailboat illustration with two sails and a muted mountain backdrop](assets/krea2-demo-generated-reference.png)](assets/krea2-demo-generated-reference.png) | [![Final sailboat illustration with brighter orange sails, snow-covered peaks, and a large orange sun](assets/krea2-demo-output.png)](assets/krea2-demo-output.png) |
 
-[Download the final PNG with embedded metadata](assets/krea2-demo-output.png) · [View the generated starting image](assets/krea2-demo-generated-reference.png) · [View the captured data screenshot](assets/krea2-demo-captured-data.png)
+[Download the final PNG with embedded metadata](assets/krea2-demo-output.png) · [View the generated starting image](assets/krea2-demo-generated-reference.png) · [Jump to the ComfyUI screenshot](#comfyui-metadata-screenshot)
 
 > **Recorded file**
 >
@@ -12,6 +14,12 @@
 > `Civitai/Krea2_demo_00003_.png`
 >
 > **Engine** ComfyUI · **Process** img2img · **Size** 1024 × 1024
+
+## ComfyUI metadata screenshot
+
+[![ComfyUI close-up of the recorded JoyCaption prompt, both sampler passes, the final image, and the saved PNG parameters](assets/krea2-demo-captured-data.png)](assets/krea2-demo-captured-data.png)
+
+[Open the full-size metadata screenshot](assets/krea2-demo-captured-data.png)
 
 ## Prompt enhancement and Pass 1
 

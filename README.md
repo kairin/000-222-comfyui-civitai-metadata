@@ -68,7 +68,11 @@ The workflow includes two custom node dependencies, `LlamaCppChat` and the saver
 
 ## Verified demo run
 
-[Full ComfyUI workflow screenshot](docs/assets/krea2-demo-workflow.png) · [Captured data close-up](docs/assets/krea2-demo-captured-data.png) · [Original output PNG with metadata](docs/assets/krea2-demo-output.png)
+[![ComfyUI workflow showing the three subgraphs, captured generation settings, final sailboat PNG, and metadata readback](docs/assets/krea2-demo-workflow.png)](docs/assets/krea2-demo-workflow.png)
+
+[![Close-up of the recorded prompts, pass settings, LoRA strengths, and final PNG metadata in ComfyUI](docs/assets/krea2-demo-captured-data.png)](docs/assets/krea2-demo-captured-data.png)
+
+[Open the full-size workflow screenshot](docs/assets/krea2-demo-workflow.png) · [Captured data close-up](docs/generated-output.md#comfyui-metadata-screenshot) · [Original output PNG with metadata](docs/assets/krea2-demo-output.png)
 
 [**Generated output and recorded data**](docs/generated-output.md) shows the final image, exact prompts, per-pass settings, LoRA strengths, and embedded PNG metadata.
 
