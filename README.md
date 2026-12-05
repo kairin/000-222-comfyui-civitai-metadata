@@ -2,6 +2,35 @@
 
 The [How It Works workflow](workflows/krea2-civitai-demo.json) takes an uploaded image, gets an enhanced prompt from a vision model, and runs two Krea 2 image-to-image passes. It saves a PNG with Civitai-readable generation parameters and displays the captured data on the ComfyUI canvas.
 
+## Workflow diagram
+
+```mermaid
+%%{init: {"flowchart": {"rankSpacing": 22}}}%%
+flowchart TB
+    subgraph reference["Reference and prompt enhancement"]
+        upload["Upload and resize reference PNG"] --> caption["JoyCaption via llama.cpp"]
+        encoders["Shared Krea 2 text encoder and Qwen Image VAE"]
+    end
+
+    raw["Pass 1 · Krea 2 Raw<br/>Encode reference, sample with 3 LoRAs, decode"]
+    turbo["Pass 2 · Krea 2 Turbo<br/>Encode Pass 1 image, sample with 3 LoRAs, decode"]
+
+    upload -->|Reference pixels| raw
+    caption -->|Enhanced prompt| raw
+    caption -->|Enhanced prompt + refinement instructions| turbo
+    encoders -.-> raw
+    encoders -.-> turbo
+    raw -->|Pass 1 image| turbo
+
+    turbo -->|Final image| saver["Civitai saver<br/>Captures settings, model hashes and LoRA strengths"]
+    caption -.->|Enhancer report| saver
+    saver --> summaries["Enhancer and both pass readouts"]
+    saver --> png["Final PNG with embedded parameters"]
+    png --> readback["Exact parameters read from the saved PNG"]
+```
+
+See the [generated output and recorded data](docs/generated-output.md) for the values captured in the demo run.
+
 ## Run the demo
 
 1. Install this repository and [SeeSee Civitai Metadata](https://github.com/seesee75-commits/ComfyUI-SeeSee-Civitai-Metadata) in ComfyUI's `custom_nodes` directory. The saver uses SeeSee's graph tracer and PNG writer. The demo targets ComfyUI 0.47.0 and SeeSee commit `46f15c3dc563412f9f86cbc062059d93d195616e`.
