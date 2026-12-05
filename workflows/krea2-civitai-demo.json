@@ -1,1902 +1,60 @@
 {
   "id": "0d0a9301-1a0d-45c6-84dd-dddce8b1b175",
   "revision": 0,
-  "last_node_id": 32,
-  "last_link_id": 44,
+  "last_node_id": 35,
+  "last_link_id": 74,
   "nodes": [
-    {
-      "id": 1,
-      "type": "LoadImage",
-      "pos": [
-        25,
-        55
-      ],
-      "size": [
-        270,
-        325
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image",
-          "name": "image",
-          "type": "COMBO",
-          "widget": {
-            "name": "image"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "choose file to upload",
-          "name": "upload",
-          "type": "IMAGEUPLOAD",
-          "widget": {
-            "name": "upload"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            1
-          ]
-        },
-        {
-          "localized_name": "MASK",
-          "name": "MASK",
-          "type": "MASK",
-          "links": null
-        }
-      ],
-      "title": "Upload reference image",
-      "properties": {
-        "Node name for S&R": "LoadImage"
-      },
-      "widgets_values": [
-        "krea2-demo-reference.png",
-        "image"
-      ],
-      "widgets_values_named": {
-        "image": "krea2-demo-reference.png",
-        "upload": "image"
-      },
-      "color": "#273d48",
-      "bgcolor": "#355665",
-      "shape": 1
-    },
-    {
-      "id": 2,
-      "type": "ImageScale",
-      "pos": [
-        325,
-        55
-      ],
-      "size": [
-        260,
-        152
-      ],
-      "flags": {},
-      "order": 9,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image",
-          "name": "image",
-          "type": "IMAGE",
-          "link": 1
-        },
-        {
-          "localized_name": "upscale_method",
-          "name": "upscale_method",
-          "type": "COMBO",
-          "widget": {
-            "name": "upscale_method"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "width",
-          "name": "width",
-          "type": "INT",
-          "widget": {
-            "name": "width"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "height",
-          "name": "height",
-          "type": "INT",
-          "widget": {
-            "name": "height"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "crop",
-          "name": "crop",
-          "type": "COMBO",
-          "widget": {
-            "name": "crop"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            2,
-            12
-          ]
-        }
-      ],
-      "title": "Resize reference to 1024 × 1024",
-      "properties": {
-        "Node name for S&R": "ImageScale"
-      },
-      "widgets_values": [
-        "lanczos",
-        1024,
-        1024,
-        "center"
-      ],
-      "widgets_values_named": {
-        "upscale_method": "lanczos",
-        "width": 1024,
-        "height": 1024,
-        "crop": "center"
-      },
-      "color": "#273d48",
-      "bgcolor": "#355665",
-      "shape": 1
-    },
-    {
-      "id": 3,
-      "type": "LlamaCppChat",
-      "pos": [
-        625,
-        55
-      ],
-      "size": [
-        540,
-        325
-      ],
-      "flags": {},
-      "order": 14,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image",
-          "name": "image",
-          "shape": 7,
-          "type": "IMAGE",
-          "link": 2
-        },
-        {
-          "localized_name": "wait_for",
-          "name": "wait_for",
-          "shape": 7,
-          "type": "STRING",
-          "link": null
-        },
-        {
-          "localized_name": "benchmark_model",
-          "name": "benchmark_model",
-          "shape": 7,
-          "type": "STRING",
-          "link": null
-        },
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "COMBO",
-          "widget": {
-            "name": "model"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "prompt",
-          "name": "prompt",
-          "type": "STRING",
-          "widget": {
-            "name": "prompt"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "instructions",
-          "name": "instructions",
-          "type": "STRING",
-          "widget": {
-            "name": "instructions"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "max_tokens",
-          "name": "max_tokens",
-          "type": "INT",
-          "widget": {
-            "name": "max_tokens"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "temperature",
-          "name": "temperature",
-          "type": "FLOAT",
-          "widget": {
-            "name": "temperature"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "max_continuations",
-          "name": "max_continuations",
-          "shape": 7,
-          "type": "INT",
-          "widget": {
-            "name": "max_continuations"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "response",
-          "name": "response",
-          "type": "STRING",
-          "links": [
-            6,
-            21,
-            36
-          ]
-        },
-        {
-          "localized_name": "timing",
-          "name": "timing",
-          "type": "STRING",
-          "links": [
-            40
-          ]
-        }
-      ],
-      "title": "Enhance prompt from reference",
-      "properties": {
-        "Node name for S&R": "LlamaCppChat"
-      },
-      "widgets_values": [
-        "joycaption-q4",
-        "Describe the uploaded image as a single concise image-generation prompt. Preserve the subject, framing and color palette. Return only the prompt.",
-        "Use plain English. Describe visible content and composition. Avoid labels, quotes and Markdown.",
-        192,
-        0.2,
-        0
-      ],
-      "widgets_values_named": {
-        "model": "joycaption-q4",
-        "prompt": "Describe the uploaded image as a single concise image-generation prompt. Preserve the subject, framing and color palette. Return only the prompt.",
-        "instructions": "Use plain English. Describe visible content and composition. Avoid labels, quotes and Markdown.",
-        "max_tokens": 192,
-        "temperature": 0.2,
-        "max_continuations": 0
-      },
-      "color": "#273d48",
-      "bgcolor": "#355665",
-      "shape": 1
-    },
-    {
-      "id": 4,
-      "type": "CLIPLoader",
-      "pos": [
-        1205,
-        55
-      ],
-      "size": [
-        410,
-        125
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "clip_name",
-          "name": "clip_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "clip_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "type",
-          "name": "type",
-          "type": "COMBO",
-          "widget": {
-            "name": "type"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "device",
-          "name": "device",
-          "shape": 7,
-          "type": "COMBO",
-          "widget": {
-            "name": "device"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "CLIP",
-          "name": "CLIP",
-          "type": "CLIP",
-          "links": [
-            7,
-            9,
-            24,
-            26
-          ]
-        }
-      ],
-      "title": "Krea 2 text encoder · Qwen3-VL 4B",
-      "properties": {
-        "Node name for S&R": "CLIPLoader"
-      },
-      "widgets_values": [
-        "qwen3vl_4b_fp8_scaled.safetensors",
-        "krea2",
-        "default"
-      ],
-      "widgets_values_named": {
-        "clip_name": "By Use/Diffusion Encoders/Krea 2 - Qwen3-VL 4B/qwen3vl_4b_fp8_scaled.safetensors",
-        "type": "krea2",
-        "device": "default"
-      },
-      "color": "#273d48",
-      "bgcolor": "#355665",
-      "shape": 1
-    },
-    {
-      "id": 5,
-      "type": "VAELoader",
-      "pos": [
-        1205,
-        230
-      ],
-      "size": [
-        410,
-        70
-      ],
-      "flags": {},
-      "order": 2,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "vae_name",
-          "name": "vae_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "vae_name"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "VAE",
-          "name": "VAE",
-          "type": "VAE",
-          "links": [
-            10,
-            11,
-            27,
-            28
-          ]
-        }
-      ],
-      "title": "Shared Qwen Image VAE",
-      "properties": {
-        "Node name for S&R": "VAELoader"
-      },
-      "widgets_values": [
-        "qwen_image_vae.safetensors"
-      ],
-      "widgets_values_named": {
-        "vae_name": "By Use/VAEs/Qwen Image/qwen_image_vae.safetensors"
-      },
-      "color": "#273d48",
-      "bgcolor": "#355665",
-      "shape": 1
-    },
-    {
-      "id": 6,
-      "type": "UNETLoader",
-      "pos": [
-        25,
-        480
-      ],
-      "size": [
-        340,
-        100
-      ],
-      "flags": {},
-      "order": 3,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "unet_name",
-          "name": "unet_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "unet_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "weight_dtype",
-          "name": "weight_dtype",
-          "type": "COMBO",
-          "widget": {
-            "name": "weight_dtype"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            3
-          ]
-        }
-      ],
-      "title": "Krea 2 Raw · official BF16",
-      "properties": {
-        "Node name for S&R": "UNETLoader"
-      },
-      "widgets_values": [
-        "krea2_raw_bf16.safetensors",
-        "default"
-      ],
-      "widgets_values_named": {
-        "unet_name": "Krea 2/foundation/krea2_raw_bf16.safetensors",
-        "weight_dtype": "default"
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 7,
-      "type": "LoraLoaderModelOnly",
-      "pos": [
-        420,
-        480
-      ],
-      "size": [
-        340,
-        97
-      ],
-      "flags": {},
-      "order": 10,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 3
-        },
-        {
-          "localized_name": "lora_name",
-          "name": "lora_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "lora_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength_model",
-          "name": "strength_model",
-          "type": "FLOAT",
-          "widget": {
-            "name": "strength_model"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            4
-          ]
-        }
-      ],
-      "title": "Soft Watercolor · Krea style LoRA",
-      "properties": {
-        "Node name for S&R": "LoraLoaderModelOnly"
-      },
-      "widgets_values": [
-        "softwatercolor.safetensors",
-        0.65
-      ],
-      "widgets_values_named": {
-        "lora_name": "Krea 2/styles/softwatercolor.safetensors",
-        "strength_model": 0.65
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 8,
-      "type": "LoraLoaderModelOnly",
-      "pos": [
-        810,
-        480
-      ],
-      "size": [
-        340,
-        97
-      ],
-      "flags": {},
-      "order": 16,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 4
-        },
-        {
-          "localized_name": "lora_name",
-          "name": "lora_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "lora_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength_model",
-          "name": "strength_model",
-          "type": "FLOAT",
-          "widget": {
-            "name": "strength_model"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            5
-          ]
-        }
-      ],
-      "title": "Rainy Window · Krea style LoRA",
-      "properties": {
-        "Node name for S&R": "LoraLoaderModelOnly"
-      },
-      "widgets_values": [
-        "rainywindow.safetensors",
-        0.3
-      ],
-      "widgets_values_named": {
-        "lora_name": "Krea 2/styles/rainywindow.safetensors",
-        "strength_model": 0.3
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 9,
-      "type": "LoraLoaderModelOnly",
-      "pos": [
-        1200,
-        480
-      ],
-      "size": [
-        340,
-        97
-      ],
-      "flags": {},
-      "order": 20,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 5
-        },
-        {
-          "localized_name": "lora_name",
-          "name": "lora_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "lora_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength_model",
-          "name": "strength_model",
-          "type": "FLOAT",
-          "widget": {
-            "name": "strength_model"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            13
-          ]
-        }
-      ],
-      "title": "Dark Brush · Krea style LoRA",
-      "properties": {
-        "Node name for S&R": "LoraLoaderModelOnly"
-      },
-      "widgets_values": [
-        "darkbrush.safetensors",
-        0.2
-      ],
-      "widgets_values_named": {
-        "lora_name": "Krea 2/styles/darkbrush.safetensors",
-        "strength_model": 0.2
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 10,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        420,
-        745
-      ],
-      "size": [
-        330,
-        118
-      ],
-      "flags": {},
-      "order": 4,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "value",
-          "name": "value",
-          "type": "STRING",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "STRING",
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            8,
-            37
-          ]
-        }
-      ],
-      "title": "Pass 1 negative prompt",
-      "properties": {
-        "Node name for S&R": "PrimitiveStringMultiline"
-      },
-      "widgets_values": [
-        "text, watermark, duplicate boats, distorted sails"
-      ],
-      "widgets_values_named": {
-        "value": "text, watermark, duplicate boats, distorted sails"
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 11,
-      "type": "CLIPTextEncode",
-      "pos": [
-        800,
-        605
-      ],
-      "size": [
-        300,
-        98
-      ],
-      "flags": {},
-      "order": 18,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "clip",
-          "name": "clip",
-          "type": "CLIP",
-          "link": 7
-        },
-        {
-          "localized_name": "text",
-          "name": "text",
-          "type": "STRING",
-          "widget": {
-            "name": "text"
-          },
-          "link": 6
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "CONDITIONING",
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            14
-          ]
-        }
-      ],
-      "title": "Encode positive prompt",
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "text": ""
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 12,
-      "type": "CLIPTextEncode",
-      "pos": [
-        800,
-        745
-      ],
-      "size": [
-        300,
-        98
-      ],
-      "flags": {},
-      "order": 11,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "clip",
-          "name": "clip",
-          "type": "CLIP",
-          "link": 9
-        },
-        {
-          "localized_name": "text",
-          "name": "text",
-          "type": "STRING",
-          "widget": {
-            "name": "text"
-          },
-          "link": 8
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "CONDITIONING",
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            15
-          ]
-        }
-      ],
-      "title": "Encode negative prompt",
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "text": ""
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 13,
-      "type": "VAEEncode",
-      "pos": [
-        420,
-        605
-      ],
-      "size": [
-        330,
-        68
-      ],
-      "flags": {},
-      "order": 15,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "pixels",
-          "name": "pixels",
-          "type": "IMAGE",
-          "link": 12
-        },
-        {
-          "localized_name": "vae",
-          "name": "vae",
-          "type": "VAE",
-          "link": 10
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "LATENT",
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            16
-          ]
-        }
-      ],
-      "title": "Encode uploaded reference",
-      "properties": {
-        "Node name for S&R": "VAEEncode"
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 14,
-      "type": "KSampler",
-      "pos": [
-        1145,
-        605
-      ],
-      "size": [
-        245,
-        310
-      ],
-      "flags": {},
-      "order": 23,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 13
-        },
-        {
-          "localized_name": "positive",
-          "name": "positive",
-          "type": "CONDITIONING",
-          "link": 14
-        },
-        {
-          "localized_name": "negative",
-          "name": "negative",
-          "type": "CONDITIONING",
-          "link": 15
-        },
-        {
-          "localized_name": "latent_image",
-          "name": "latent_image",
-          "type": "LATENT",
-          "link": 16
-        },
-        {
-          "localized_name": "seed",
-          "name": "seed",
-          "type": "INT",
-          "widget": {
-            "name": "seed"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "steps",
-          "name": "steps",
-          "type": "INT",
-          "widget": {
-            "name": "steps"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "cfg",
-          "name": "cfg",
-          "type": "FLOAT",
-          "widget": {
-            "name": "cfg"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sampler_name",
-          "name": "sampler_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "sampler_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "scheduler",
-          "name": "scheduler",
-          "type": "COMBO",
-          "widget": {
-            "name": "scheduler"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "denoise",
-          "name": "denoise",
-          "type": "FLOAT",
-          "widget": {
-            "name": "denoise"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "LATENT",
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            17
-          ]
-        }
-      ],
-      "title": "Sample · Raw",
-      "properties": {
-        "Node name for S&R": "KSampler"
-      },
-      "widgets_values": [
-        24681357,
-        "fixed",
-        28,
-        3.5,
-        "euler",
-        "simple",
-        0.75
-      ],
-      "widgets_values_named": {
-        "seed": 24681357,
-        "control_after_generate": "randomize",
-        "steps": 28,
-        "cfg": 3.5,
-        "sampler_name": "euler",
-        "scheduler": "simple",
-        "denoise": 0.75
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 15,
-      "type": "VAEDecode",
-      "pos": [
-        1425,
-        605
-      ],
-      "size": [
-        190,
-        75
-      ],
-      "flags": {},
-      "order": 24,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "samples",
-          "name": "samples",
-          "type": "LATENT",
-          "link": 17
-        },
-        {
-          "localized_name": "vae",
-          "name": "vae",
-          "type": "VAE",
-          "link": 11
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            29
-          ]
-        }
-      ],
-      "title": "Decode Pass 1",
-      "properties": {
-        "Node name for S&R": "VAEDecode"
-      },
-      "color": "#243649",
-      "bgcolor": "#314c6b",
-      "shape": 1
-    },
-    {
-      "id": 16,
-      "type": "UNETLoader",
-      "pos": [
-        25,
-        1035
-      ],
-      "size": [
-        340,
-        100
-      ],
-      "flags": {},
-      "order": 5,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "unet_name",
-          "name": "unet_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "unet_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "weight_dtype",
-          "name": "weight_dtype",
-          "type": "COMBO",
-          "widget": {
-            "name": "weight_dtype"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            18
-          ]
-        }
-      ],
-      "title": "Krea 2 Turbo · official FP8",
-      "properties": {
-        "Node name for S&R": "UNETLoader"
-      },
-      "widgets_values": [
-        "krea2_turbo_fp8_scaled.safetensors",
-        "default"
-      ],
-      "widgets_values_named": {
-        "unet_name": "krea2_turbo_fp8_scaled.safetensors",
-        "weight_dtype": "default"
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 17,
-      "type": "LoraLoaderModelOnly",
-      "pos": [
-        420,
-        1035
-      ],
-      "size": [
-        340,
-        97
-      ],
-      "flags": {},
-      "order": 12,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 18
-        },
-        {
-          "localized_name": "lora_name",
-          "name": "lora_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "lora_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength_model",
-          "name": "strength_model",
-          "type": "FLOAT",
-          "widget": {
-            "name": "strength_model"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            19
-          ]
-        }
-      ],
-      "title": "Soft Watercolor · Krea style LoRA",
-      "properties": {
-        "Node name for S&R": "LoraLoaderModelOnly"
-      },
-      "widgets_values": [
-        "softwatercolor.safetensors",
-        0.45
-      ],
-      "widgets_values_named": {
-        "lora_name": "Krea 2/styles/softwatercolor.safetensors",
-        "strength_model": 0.45
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 18,
-      "type": "LoraLoaderModelOnly",
-      "pos": [
-        810,
-        1035
-      ],
-      "size": [
-        340,
-        97
-      ],
-      "flags": {},
-      "order": 17,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 19
-        },
-        {
-          "localized_name": "lora_name",
-          "name": "lora_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "lora_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength_model",
-          "name": "strength_model",
-          "type": "FLOAT",
-          "widget": {
-            "name": "strength_model"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            20
-          ]
-        }
-      ],
-      "title": "Rainy Window · Krea style LoRA",
-      "properties": {
-        "Node name for S&R": "LoraLoaderModelOnly"
-      },
-      "widgets_values": [
-        "rainywindow.safetensors",
-        0.2
-      ],
-      "widgets_values_named": {
-        "lora_name": "Krea 2/styles/rainywindow.safetensors",
-        "strength_model": 0.2
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 19,
-      "type": "LoraLoaderModelOnly",
-      "pos": [
-        1200,
-        1035
-      ],
-      "size": [
-        340,
-        97
-      ],
-      "flags": {},
-      "order": 21,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 20
-        },
-        {
-          "localized_name": "lora_name",
-          "name": "lora_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "lora_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "strength_model",
-          "name": "strength_model",
-          "type": "FLOAT",
-          "widget": {
-            "name": "strength_model"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "MODEL",
-          "name": "MODEL",
-          "type": "MODEL",
-          "links": [
-            30
-          ]
-        }
-      ],
-      "title": "Dark Brush · Krea style LoRA",
-      "properties": {
-        "Node name for S&R": "LoraLoaderModelOnly"
-      },
-      "widgets_values": [
-        "darkbrush.safetensors",
-        0.15
-      ],
-      "widgets_values_named": {
-        "lora_name": "Krea 2/styles/darkbrush.safetensors",
-        "strength_model": 0.15
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 20,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        25,
-        1160
-      ],
-      "size": [
-        350,
-        130
-      ],
-      "flags": {},
-      "order": 6,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "value",
-          "name": "value",
-          "type": "STRING",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "STRING",
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            22
-          ]
-        }
-      ],
-      "title": "Refinement instruction",
-      "properties": {
-        "Node name for S&R": "PrimitiveStringMultiline"
-      },
-      "widgets_values": [
-        "Refine the watercolor paper texture and soften the distant shoreline. Preserve the boat, composition and muted color palette."
-      ],
-      "widgets_values_named": {
-        "value": "Refine the watercolor paper texture and soften the distant shoreline. Preserve the boat, composition and muted color palette."
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 21,
-      "type": "StringConcatenate",
-      "pos": [
-        25,
-        1335
-      ],
-      "size": [
-        350,
-        104
-      ],
-      "flags": {},
-      "order": 19,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "string_a",
-          "name": "string_a",
-          "type": "STRING",
-          "widget": {
-            "name": "string_a"
-          },
-          "link": 21
-        },
-        {
-          "localized_name": "string_b",
-          "name": "string_b",
-          "type": "STRING",
-          "widget": {
-            "name": "string_b"
-          },
-          "link": 22
-        },
-        {
-          "localized_name": "delimiter",
-          "name": "delimiter",
-          "type": "STRING",
-          "widget": {
-            "name": "delimiter"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "STRING",
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            23,
-            38
-          ]
-        }
-      ],
-      "title": "Enhanced prompt + refinement",
-      "properties": {
-        "Node name for S&R": "StringConcatenate"
-      },
-      "widgets_values": [
-        "",
-        "",
-        "\n"
-      ],
-      "widgets_values_named": {
-        "string_a": "",
-        "string_b": "",
-        "delimiter": "\n"
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 22,
-      "type": "PrimitiveStringMultiline",
-      "pos": [
-        420,
-        1300
-      ],
-      "size": [
-        330,
-        118
-      ],
-      "flags": {},
-      "order": 7,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "value",
-          "name": "value",
-          "type": "STRING",
-          "widget": {
-            "name": "value"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "STRING",
-          "name": "STRING",
-          "type": "STRING",
-          "links": [
-            25,
-            39
-          ]
-        }
-      ],
-      "title": "Pass 2 negative prompt · CFG 1",
-      "properties": {
-        "Node name for S&R": "PrimitiveStringMultiline"
-      },
-      "widgets_values": [
-        "text, watermark, oversharpened edges"
-      ],
-      "widgets_values_named": {
-        "value": "text, watermark, oversharpened edges"
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 23,
-      "type": "CLIPTextEncode",
-      "pos": [
-        800,
-        1160
-      ],
-      "size": [
-        300,
-        98
-      ],
-      "flags": {},
-      "order": 22,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "clip",
-          "name": "clip",
-          "type": "CLIP",
-          "link": 24
-        },
-        {
-          "localized_name": "text",
-          "name": "text",
-          "type": "STRING",
-          "widget": {
-            "name": "text"
-          },
-          "link": 23
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "CONDITIONING",
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            31
-          ]
-        }
-      ],
-      "title": "Encode positive prompt",
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "text": ""
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 24,
-      "type": "CLIPTextEncode",
-      "pos": [
-        800,
-        1300
-      ],
-      "size": [
-        300,
-        98
-      ],
-      "flags": {},
-      "order": 13,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "clip",
-          "name": "clip",
-          "type": "CLIP",
-          "link": 26
-        },
-        {
-          "localized_name": "text",
-          "name": "text",
-          "type": "STRING",
-          "widget": {
-            "name": "text"
-          },
-          "link": 25
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "CONDITIONING",
-          "name": "CONDITIONING",
-          "type": "CONDITIONING",
-          "links": [
-            32
-          ]
-        }
-      ],
-      "title": "Encode negative prompt",
-      "properties": {
-        "Node name for S&R": "CLIPTextEncode"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "text": ""
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 25,
-      "type": "VAEEncode",
-      "pos": [
-        420,
-        1160
-      ],
-      "size": [
-        330,
-        68
-      ],
-      "flags": {},
-      "order": 25,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "pixels",
-          "name": "pixels",
-          "type": "IMAGE",
-          "link": 29
-        },
-        {
-          "localized_name": "vae",
-          "name": "vae",
-          "type": "VAE",
-          "link": 27
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "LATENT",
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            33
-          ]
-        }
-      ],
-      "title": "Encode Pass 1 image",
-      "properties": {
-        "Node name for S&R": "VAEEncode"
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 26,
-      "type": "KSampler",
-      "pos": [
-        1145,
-        1160
-      ],
-      "size": [
-        245,
-        310
-      ],
-      "flags": {},
-      "order": 26,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "MODEL",
-          "link": 30
-        },
-        {
-          "localized_name": "positive",
-          "name": "positive",
-          "type": "CONDITIONING",
-          "link": 31
-        },
-        {
-          "localized_name": "negative",
-          "name": "negative",
-          "type": "CONDITIONING",
-          "link": 32
-        },
-        {
-          "localized_name": "latent_image",
-          "name": "latent_image",
-          "type": "LATENT",
-          "link": 33
-        },
-        {
-          "localized_name": "seed",
-          "name": "seed",
-          "type": "INT",
-          "widget": {
-            "name": "seed"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "steps",
-          "name": "steps",
-          "type": "INT",
-          "widget": {
-            "name": "steps"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "cfg",
-          "name": "cfg",
-          "type": "FLOAT",
-          "widget": {
-            "name": "cfg"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "sampler_name",
-          "name": "sampler_name",
-          "type": "COMBO",
-          "widget": {
-            "name": "sampler_name"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "scheduler",
-          "name": "scheduler",
-          "type": "COMBO",
-          "widget": {
-            "name": "scheduler"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "denoise",
-          "name": "denoise",
-          "type": "FLOAT",
-          "widget": {
-            "name": "denoise"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "LATENT",
-          "name": "LATENT",
-          "type": "LATENT",
-          "links": [
-            34
-          ]
-        }
-      ],
-      "title": "Refine · Turbo",
-      "properties": {
-        "Node name for S&R": "KSampler"
-      },
-      "widgets_values": [
-        24681357,
-        "fixed",
-        8,
-        1,
-        "euler",
-        "simple",
-        0.45
-      ],
-      "widgets_values_named": {
-        "seed": 24681357,
-        "control_after_generate": "randomize",
-        "steps": 8,
-        "cfg": 1,
-        "sampler_name": "euler",
-        "scheduler": "simple",
-        "denoise": 0.45
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
-    {
-      "id": 27,
-      "type": "VAEDecode",
-      "pos": [
-        1425,
-        1160
-      ],
-      "size": [
-        190,
-        75
-      ],
-      "flags": {},
-      "order": 27,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "samples",
-          "name": "samples",
-          "type": "LATENT",
-          "link": 34
-        },
-        {
-          "localized_name": "vae",
-          "name": "vae",
-          "type": "VAE",
-          "link": 28
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            35
-          ]
-        }
-      ],
-      "title": "Decode final image",
-      "properties": {
-        "Node name for S&R": "VAEDecode"
-      },
-      "color": "#493a25",
-      "bgcolor": "#664e2e",
-      "shape": 1
-    },
     {
       "id": 28,
       "type": "CivitaiTwoPassSave",
       "pos": [
-        1700,
+        1480,
         55
       ],
       "size": [
-        630,
-        490
+        480,
+        740
       ],
-      "flags": {},
-      "order": 28,
+      "flags": {
+        "pinned": true
+      },
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 35
+          "link": 73
         },
         {
-          "localized_name": "base_positive",
           "name": "base_positive",
           "type": "STRING",
-          "link": 36
+          "link": 48
         },
         {
-          "localized_name": "base_negative",
           "name": "base_negative",
           "type": "STRING",
-          "link": 37
+          "link": 64
         },
         {
-          "localized_name": "refiner_positive",
           "name": "refiner_positive",
           "type": "STRING",
-          "link": 38
+          "link": 71
         },
         {
-          "localized_name": "refiner_negative",
           "name": "refiner_negative",
           "type": "STRING",
-          "link": 39
+          "link": 72
         },
         {
-          "localized_name": "caption_report",
           "name": "caption_report",
           "shape": 7,
           "type": "STRING",
-          "link": 40
-        },
-        {
-          "localized_name": "filename_prefix",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "widget": {
-            "name": "filename_prefix"
-          },
-          "link": null
-        },
-        {
-          "localized_name": "embed_workflow",
-          "name": "embed_workflow",
-          "type": "BOOLEAN",
-          "widget": {
-            "name": "embed_workflow"
-          },
-          "link": null
+          "link": 49
         }
       ],
       "outputs": [
         {
-          "localized_name": "enhancer",
           "name": "enhancer",
           "type": "STRING",
           "links": [
@@ -1904,7 +62,6 @@
           ]
         },
         {
-          "localized_name": "pass 1",
           "name": "pass 1",
           "type": "STRING",
           "links": [
@@ -1912,7 +69,6 @@
           ]
         },
         {
-          "localized_name": "pass 2",
           "name": "pass 2",
           "type": "STRING",
           "links": [
@@ -1920,7 +76,6 @@
           ]
         },
         {
-          "localized_name": "saved PNG parameters",
           "name": "saved PNG parameters",
           "type": "STRING",
           "links": [
@@ -1948,19 +103,20 @@
       "id": 29,
       "type": "PreviewAny",
       "pos": [
-        2365,
-        55
+        25,
+        290
       ],
       "size": [
-        630,
-        490
+        480,
+        505
       ],
-      "flags": {},
-      "order": 29,
+      "flags": {
+        "pinned": true
+      },
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "source",
           "name": "source",
           "type": "*",
           "link": 41
@@ -1968,7 +124,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "STRING",
           "name": "STRING",
           "type": "STRING",
           "links": null
@@ -1980,27 +135,28 @@
       },
       "widgets_values": [],
       "widgets_values_named": {},
-      "color": "#284335",
-      "bgcolor": "#325847",
+      "color": "#273d48",
+      "bgcolor": "#355665",
       "shape": 1
     },
     {
       "id": 30,
       "type": "PreviewAny",
       "pos": [
-        1700,
-        585
+        510,
+        290
       ],
       "size": [
-        630,
-        455
+        480,
+        505
       ],
-      "flags": {},
-      "order": 30,
+      "flags": {
+        "pinned": true
+      },
+      "order": 5,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "source",
           "name": "source",
           "type": "*",
           "link": 42
@@ -2008,7 +164,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "STRING",
           "name": "STRING",
           "type": "STRING",
           "links": null
@@ -2020,27 +175,28 @@
       },
       "widgets_values": [],
       "widgets_values_named": {},
-      "color": "#284335",
-      "bgcolor": "#325847",
+      "color": "#243649",
+      "bgcolor": "#314c6b",
       "shape": 1
     },
     {
       "id": 31,
       "type": "PreviewAny",
       "pos": [
-        2365,
-        585
+        995,
+        290
       ],
       "size": [
-        630,
-        455
+        480,
+        505
       ],
-      "flags": {},
-      "order": 31,
+      "flags": {
+        "pinned": true
+      },
+      "order": 6,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "source",
           "name": "source",
           "type": "*",
           "link": 43
@@ -2048,7 +204,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "STRING",
           "name": "STRING",
           "type": "STRING",
           "links": null
@@ -2060,27 +215,28 @@
       },
       "widgets_values": [],
       "widgets_values_named": {},
-      "color": "#284335",
-      "bgcolor": "#325847",
+      "color": "#493a25",
+      "bgcolor": "#664e2e",
       "shape": 1
     },
     {
       "id": 32,
       "type": "PreviewAny",
       "pos": [
-        1700,
-        1080
+        25,
+        830
       ],
       "size": [
-        1295,
-        400
+        1935,
+        270
       ],
-      "flags": {},
-      "order": 8,
+      "flags": {
+        "pinned": true
+      },
+      "order": 7,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "source",
           "name": "source",
           "type": "*",
           "link": 44
@@ -2088,7 +244,6 @@
       ],
       "outputs": [
         {
-          "localized_name": "STRING",
           "name": "STRING",
           "type": "STRING",
           "links": null
@@ -2103,329 +258,236 @@
       "color": "#284335",
       "bgcolor": "#325847",
       "shape": 1
+    },
+    {
+      "id": 33,
+      "type": "de172260-5e9f-4bf0-ae8e-06b1af7dbb11",
+      "pos": [
+        25,
+        55
+      ],
+      "size": [
+        480,
+        200
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            62
+          ]
+        },
+        {
+          "name": "response",
+          "type": "STRING",
+          "links": [
+            48,
+            61,
+            67
+          ]
+        },
+        {
+          "name": "timing",
+          "type": "STRING",
+          "links": [
+            49
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            60,
+            68
+          ]
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            63,
+            70
+          ]
+        }
+      ],
+      "title": "Reference & prompt enhancement",
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [
+        "krea2-demo-generated-reference.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "krea2-demo-reference.png",
+        "upload": "image"
+      },
+      "color": "#273d48",
+      "bgcolor": "#355665",
+      "shape": 1
+    },
+    {
+      "id": 34,
+      "type": "8129ae96-e076-4971-a180-2227cdcee5c9",
+      "pos": [
+        510,
+        55
+      ],
+      "size": [
+        480,
+        200
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 60
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 61
+        },
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 62
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 63
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            64
+          ]
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            69
+          ]
+        }
+      ],
+      "title": "Pass 1 · Krea 2 Raw",
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [
+        "",
+        24681357
+      ],
+      "widgets_values_named": {
+        "text": "",
+        "seed": 24681357
+      },
+      "color": "#243649",
+      "bgcolor": "#314c6b",
+      "shape": 1
+    },
+    {
+      "id": 35,
+      "type": "388f04d0-b4f1-47fe-92fa-73e9053c2235",
+      "pos": [
+        995,
+        55
+      ],
+      "size": [
+        480,
+        200
+      ],
+      "flags": {
+        "pinned": true
+      },
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "widget": {
+            "name": "string_a"
+          },
+          "link": 67
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 68
+        },
+        {
+          "name": "pixels",
+          "type": "IMAGE",
+          "link": 69
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 70
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            71
+          ]
+        },
+        {
+          "name": "STRING_1",
+          "type": "STRING",
+          "links": [
+            72
+          ]
+        },
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            73
+          ]
+        }
+      ],
+      "title": "Pass 2 · Krea 2 Turbo",
+      "properties": {
+        "previewExposures": []
+      },
+      "widgets_values": [
+        "",
+        24681357
+      ],
+      "widgets_values_named": {
+        "string_a": "",
+        "seed": 24681357
+      },
+      "color": "#493a25",
+      "bgcolor": "#664e2e",
+      "shape": 1
     }
   ],
   "links": [
-    [
-      1,
-      1,
-      0,
-      2,
-      0,
-      "IMAGE"
-    ],
-    [
-      2,
-      2,
-      0,
-      3,
-      0,
-      "IMAGE"
-    ],
-    [
-      3,
-      6,
-      0,
-      7,
-      0,
-      "MODEL"
-    ],
-    [
-      4,
-      7,
-      0,
-      8,
-      0,
-      "MODEL"
-    ],
-    [
-      5,
-      8,
-      0,
-      9,
-      0,
-      "MODEL"
-    ],
-    [
-      6,
-      3,
-      0,
-      11,
-      1,
-      "STRING"
-    ],
-    [
-      7,
-      4,
-      0,
-      11,
-      0,
-      "CLIP"
-    ],
-    [
-      8,
-      10,
-      0,
-      12,
-      1,
-      "STRING"
-    ],
-    [
-      9,
-      4,
-      0,
-      12,
-      0,
-      "CLIP"
-    ],
-    [
-      10,
-      5,
-      0,
-      13,
-      1,
-      "VAE"
-    ],
-    [
-      11,
-      5,
-      0,
-      15,
-      1,
-      "VAE"
-    ],
-    [
-      12,
-      2,
-      0,
-      13,
-      0,
-      "IMAGE"
-    ],
-    [
-      13,
-      9,
-      0,
-      14,
-      0,
-      "MODEL"
-    ],
-    [
-      14,
-      11,
-      0,
-      14,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      15,
-      12,
-      0,
-      14,
-      2,
-      "CONDITIONING"
-    ],
-    [
-      16,
-      13,
-      0,
-      14,
-      3,
-      "LATENT"
-    ],
-    [
-      17,
-      14,
-      0,
-      15,
-      0,
-      "LATENT"
-    ],
-    [
-      18,
-      16,
-      0,
-      17,
-      0,
-      "MODEL"
-    ],
-    [
-      19,
-      17,
-      0,
-      18,
-      0,
-      "MODEL"
-    ],
-    [
-      20,
-      18,
-      0,
-      19,
-      0,
-      "MODEL"
-    ],
-    [
-      21,
-      3,
-      0,
-      21,
-      0,
-      "STRING"
-    ],
-    [
-      22,
-      20,
-      0,
-      21,
-      1,
-      "STRING"
-    ],
-    [
-      23,
-      21,
-      0,
-      23,
-      1,
-      "STRING"
-    ],
-    [
-      24,
-      4,
-      0,
-      23,
-      0,
-      "CLIP"
-    ],
-    [
-      25,
-      22,
-      0,
-      24,
-      1,
-      "STRING"
-    ],
-    [
-      26,
-      4,
-      0,
-      24,
-      0,
-      "CLIP"
-    ],
-    [
-      27,
-      5,
-      0,
-      25,
-      1,
-      "VAE"
-    ],
-    [
-      28,
-      5,
-      0,
-      27,
-      1,
-      "VAE"
-    ],
-    [
-      29,
-      15,
-      0,
-      25,
-      0,
-      "IMAGE"
-    ],
-    [
-      30,
-      19,
-      0,
-      26,
-      0,
-      "MODEL"
-    ],
-    [
-      31,
-      23,
-      0,
-      26,
-      1,
-      "CONDITIONING"
-    ],
-    [
-      32,
-      24,
-      0,
-      26,
-      2,
-      "CONDITIONING"
-    ],
-    [
-      33,
-      25,
-      0,
-      26,
-      3,
-      "LATENT"
-    ],
-    [
-      34,
-      26,
-      0,
-      27,
-      0,
-      "LATENT"
-    ],
-    [
-      35,
-      27,
-      0,
-      28,
-      0,
-      "IMAGE"
-    ],
-    [
-      36,
-      3,
-      0,
-      28,
-      1,
-      "STRING"
-    ],
-    [
-      37,
-      10,
-      0,
-      28,
-      2,
-      "STRING"
-    ],
-    [
-      38,
-      21,
-      0,
-      28,
-      3,
-      "STRING"
-    ],
-    [
-      39,
-      22,
-      0,
-      28,
-      4,
-      "STRING"
-    ],
-    [
-      40,
-      3,
-      1,
-      28,
-      5,
-      "STRING"
-    ],
     [
       41,
       28,
@@ -2457,67 +519,2341 @@
       32,
       0,
       "STRING"
+    ],
+    [
+      48,
+      33,
+      1,
+      28,
+      1,
+      "STRING"
+    ],
+    [
+      49,
+      33,
+      2,
+      28,
+      5,
+      "STRING"
+    ],
+    [
+      60,
+      33,
+      3,
+      34,
+      0,
+      "CLIP"
+    ],
+    [
+      61,
+      33,
+      1,
+      34,
+      1,
+      "STRING"
+    ],
+    [
+      62,
+      33,
+      0,
+      34,
+      2,
+      "IMAGE"
+    ],
+    [
+      63,
+      33,
+      4,
+      34,
+      3,
+      "VAE"
+    ],
+    [
+      64,
+      34,
+      0,
+      28,
+      2,
+      "STRING"
+    ],
+    [
+      67,
+      33,
+      1,
+      35,
+      0,
+      "STRING"
+    ],
+    [
+      68,
+      33,
+      3,
+      35,
+      1,
+      "CLIP"
+    ],
+    [
+      69,
+      34,
+      1,
+      35,
+      2,
+      "IMAGE"
+    ],
+    [
+      70,
+      33,
+      4,
+      35,
+      3,
+      "VAE"
+    ],
+    [
+      71,
+      35,
+      0,
+      28,
+      3,
+      "STRING"
+    ],
+    [
+      72,
+      35,
+      1,
+      28,
+      4,
+      "STRING"
+    ],
+    [
+      73,
+      35,
+      2,
+      28,
+      0,
+      "IMAGE"
     ]
   ],
-  "groups": [
-    {
-      "id": 1,
-      "title": "Reference, prompt enhancement and shared encoders",
-      "bounding": [
-        0,
-        0,
-        1640,
-        400
-      ],
-      "color": "#355665",
-      "flags": {}
-    },
-    {
-      "id": 2,
-      "title": "Pass 1 · Krea 2 Raw",
-      "bounding": [
-        0,
-        425,
-        1640,
-        530
-      ],
-      "color": "#314c6b",
-      "flags": {}
-    },
-    {
-      "id": 3,
-      "title": "Pass 2 · Krea 2 Turbo",
-      "bounding": [
-        0,
-        980,
-        1640,
-        530
-      ],
-      "color": "#664e2e",
-      "flags": {}
-    },
-    {
-      "id": 4,
-      "title": "Saved PNG and captured generation data",
-      "bounding": [
-        1675,
-        0,
-        1345,
-        1510
-      ],
-      "color": "#325847",
-      "flags": {}
-    }
-  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "de172260-5e9f-4bf0-ae8e-06b1af7dbb11",
+        "version": 1,
+        "state": {
+          "lastGroupId": 4,
+          "lastNodeId": 35,
+          "lastLinkId": 74,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Reference & prompt enhancement",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -163,
+            189,
+            128,
+            48
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1675,
+            139,
+            128,
+            148
+          ]
+        },
+        "inputs": [
+          {
+            "id": "f02570ed-4755-4585-bc75-261e0e6b2cea",
+            "name": "image",
+            "type": "COMBO",
+            "linkIds": [
+              58
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "ace17f71-c31e-4e2b-a3cd-7398ff2c5fb7",
+            "name": "upload",
+            "type": "IMAGEUPLOAD",
+            "linkIds": [
+              59
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "efdfd424-28c9-4dd1-9f9b-8af6cd0c9b88",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              12
+            ],
+            "localized_name": "IMAGE",
+            "pos": [
+              24,
+              24
+            ]
+          },
+          {
+            "id": "310fbb0b-a868-412d-ac46-a702e9a9f9d1",
+            "name": "response",
+            "type": "STRING",
+            "linkIds": [
+              6
+            ],
+            "localized_name": "response",
+            "pos": [
+              24,
+              44
+            ]
+          },
+          {
+            "id": "2a2f9002-bfb1-4b16-8dfc-e1567e1b7762",
+            "name": "timing",
+            "type": "STRING",
+            "linkIds": [
+              40
+            ],
+            "localized_name": "timing",
+            "pos": [
+              24,
+              64
+            ]
+          },
+          {
+            "id": "5ded9847-c25d-4938-939f-40cde7d3e680",
+            "name": "CLIP",
+            "type": "CLIP",
+            "linkIds": [
+              7
+            ],
+            "localized_name": "CLIP",
+            "pos": [
+              24,
+              84
+            ]
+          },
+          {
+            "id": "32726c03-e4a0-4454-b2d5-8dc1c0978f32",
+            "name": "VAE",
+            "type": "VAE",
+            "linkIds": [
+              10
+            ],
+            "localized_name": "VAE",
+            "pos": [
+              24,
+              104
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "LoadImage",
+            "pos": [
+              25,
+              55
+            ],
+            "size": [
+              270,
+              325
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "COMBO",
+                "widget": {
+                  "name": "image"
+                },
+                "link": 58
+              },
+              {
+                "localized_name": "choose file to upload",
+                "name": "upload",
+                "type": "IMAGEUPLOAD",
+                "widget": {
+                  "name": "upload"
+                },
+                "link": 59
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  1
+                ]
+              },
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": null
+              }
+            ],
+            "title": "Upload reference image",
+            "properties": {
+              "Node name for S&R": "LoadImage"
+            },
+            "widgets_values": [
+              "krea2-demo-generated-reference.png",
+              "image"
+            ],
+            "widgets_values_named": {
+              "image": "krea2-demo-reference.png",
+              "upload": "image"
+            },
+            "color": "#273d48",
+            "bgcolor": "#355665",
+            "shape": 1
+          },
+          {
+            "id": 2,
+            "type": "ImageScale",
+            "pos": [
+              325,
+              55
+            ],
+            "size": [
+              260,
+              155
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  2,
+                  12
+                ]
+              }
+            ],
+            "title": "Resize reference to 1024 × 1024",
+            "properties": {
+              "Node name for S&R": "ImageScale"
+            },
+            "widgets_values": [
+              "lanczos",
+              1024,
+              1024,
+              "center"
+            ],
+            "widgets_values_named": {
+              "upscale_method": "lanczos",
+              "width": 1024,
+              "height": 1024,
+              "crop": "center"
+            },
+            "color": "#273d48",
+            "bgcolor": "#355665",
+            "shape": 1
+          },
+          {
+            "id": 3,
+            "type": "LlamaCppChat",
+            "pos": [
+              625,
+              55
+            ],
+            "size": [
+              540,
+              325
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 2
+              },
+              {
+                "localized_name": "wait_for",
+                "name": "wait_for",
+                "shape": 7,
+                "type": "STRING",
+                "link": null
+              },
+              {
+                "localized_name": "benchmark_model",
+                "name": "benchmark_model",
+                "shape": 7,
+                "type": "STRING",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "response",
+                "name": "response",
+                "type": "STRING",
+                "links": [
+                  6
+                ]
+              },
+              {
+                "localized_name": "timing",
+                "name": "timing",
+                "type": "STRING",
+                "links": [
+                  40
+                ]
+              }
+            ],
+            "title": "Enhance prompt from reference",
+            "properties": {
+              "Node name for S&R": "LlamaCppChat"
+            },
+            "widgets_values": [
+              "joycaption-q4",
+              "Describe the uploaded image as a single concise image-generation prompt. Preserve the subject, framing and color palette. Return only the prompt.",
+              "Use plain English. Describe visible content and composition. Avoid labels, quotes and Markdown.",
+              192,
+              0.2,
+              0
+            ],
+            "widgets_values_named": {
+              "model": "joycaption-q4",
+              "prompt": "Describe the uploaded image as a single concise image-generation prompt. Preserve the subject, framing and color palette. Return only the prompt.",
+              "instructions": "Use plain English. Describe visible content and composition. Avoid labels, quotes and Markdown.",
+              "max_tokens": 192,
+              "temperature": 0.2,
+              "max_continuations": 0
+            },
+            "color": "#273d48",
+            "bgcolor": "#355665",
+            "shape": 1
+          },
+          {
+            "id": 4,
+            "type": "CLIPLoader",
+            "pos": [
+              1205,
+              55
+            ],
+            "size": [
+              410,
+              125
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "title": "Krea 2 text encoder · Qwen3-VL 4B",
+            "properties": {
+              "Node name for S&R": "CLIPLoader"
+            },
+            "widgets_values": [
+              "qwen3vl_4b_fp8_scaled.safetensors",
+              "krea2",
+              "default"
+            ],
+            "widgets_values_named": {
+              "clip_name": "By Use/Diffusion Encoders/Krea 2 - Qwen3-VL 4B/qwen3vl_4b_fp8_scaled.safetensors",
+              "type": "krea2",
+              "device": "default"
+            },
+            "color": "#273d48",
+            "bgcolor": "#355665",
+            "shape": 1
+          },
+          {
+            "id": 5,
+            "type": "VAELoader",
+            "pos": [
+              1205,
+              230
+            ],
+            "size": [
+              410,
+              70
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "title": "Shared Qwen Image VAE",
+            "properties": {
+              "Node name for S&R": "VAELoader"
+            },
+            "widgets_values": [
+              "qwen_image_vae.safetensors"
+            ],
+            "widgets_values_named": {
+              "vae_name": "By Use/VAEs/Qwen Image/qwen_image_vae.safetensors"
+            },
+            "color": "#273d48",
+            "bgcolor": "#355665",
+            "shape": 1
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 2,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 12,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 6,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 40,
+            "origin_id": 3,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "STRING"
+          },
+          {
+            "id": 7,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 3,
+            "type": "CLIP"
+          },
+          {
+            "id": 10,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 4,
+            "type": "VAE"
+          },
+          {
+            "id": 58,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 59,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 1,
+            "target_slot": 1,
+            "type": "IMAGEUPLOAD"
+          }
+        ],
+        "extra": {}
+      },
+      {
+        "id": "8129ae96-e076-4971-a180-2227cdcee5c9",
+        "version": 1,
+        "state": {
+          "lastGroupId": 4,
+          "lastNodeId": 35,
+          "lastLinkId": 74,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Pass 1 · Krea 2 Raw",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -163,
+            618.5,
+            128,
+            128
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1710,
+            638.5,
+            128,
+            88
+          ]
+        },
+        "inputs": [
+          {
+            "id": "2063d469-9085-43d7-974e-73e2d44e2d64",
+            "name": "clip",
+            "type": "CLIP",
+            "linkIds": [
+              50,
+              51
+            ],
+            "localized_name": "clip",
+            "pos": [
+              51,
+              24
+            ]
+          },
+          {
+            "id": "540e6a55-c3f2-49f6-b06c-3a72ebed0668",
+            "name": "text",
+            "type": "STRING",
+            "linkIds": [
+              46
+            ],
+            "localized_name": "text",
+            "pos": [
+              51,
+              44
+            ]
+          },
+          {
+            "id": "006281dd-82b6-4390-a334-0853ba578647",
+            "name": "pixels",
+            "type": "IMAGE",
+            "linkIds": [
+              45
+            ],
+            "localized_name": "pixels",
+            "pos": [
+              51,
+              64
+            ]
+          },
+          {
+            "id": "9e2f0585-2a18-4782-bd47-1abd1bc5e645",
+            "name": "vae",
+            "type": "VAE",
+            "linkIds": [
+              54,
+              55
+            ],
+            "localized_name": "vae",
+            "pos": [
+              51,
+              84
+            ]
+          },
+          {
+            "id": "623d1e02-1229-4a70-80e4-ecc95839d9a5",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              66
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "d5e78129-502f-47b9-83dd-e07d99004cbc",
+            "name": "STRING",
+            "type": "STRING",
+            "linkIds": [
+              37
+            ],
+            "localized_name": "STRING",
+            "pos": [
+              24,
+              24
+            ]
+          },
+          {
+            "id": "afdeda0b-2bdc-4ff9-8e20-5b2b20d2a3b6",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              29
+            ],
+            "localized_name": "IMAGE",
+            "pos": [
+              24,
+              44
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 6,
+            "type": "UNETLoader",
+            "pos": [
+              25,
+              480
+            ],
+            "size": [
+              340,
+              100
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Krea 2 Raw · official BF16",
+            "properties": {
+              "Node name for S&R": "UNETLoader"
+            },
+            "widgets_values": [
+              "krea2_raw_bf16.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "unet_name": "Krea 2/foundation/krea2_raw_bf16.safetensors",
+              "weight_dtype": "default"
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 7,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              420,
+              480
+            ],
+            "size": [
+              340,
+              100
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 3
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "title": "Soft Watercolor · Krea style LoRA",
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
+            "widgets_values": [
+              "softwatercolor.safetensors",
+              0.65
+            ],
+            "widgets_values_named": {
+              "lora_name": "Krea 2/styles/softwatercolor.safetensors",
+              "strength_model": 0.65
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 8,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              810,
+              480
+            ],
+            "size": [
+              340,
+              100
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "title": "Rainy Window · Krea style LoRA",
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
+            "widgets_values": [
+              "rainywindow.safetensors",
+              0.3
+            ],
+            "widgets_values_named": {
+              "lora_name": "Krea 2/styles/rainywindow.safetensors",
+              "strength_model": 0.3
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 9,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              1200,
+              480
+            ],
+            "size": [
+              340,
+              100
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  13
+                ]
+              }
+            ],
+            "title": "Dark Brush · Krea style LoRA",
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
+            "widgets_values": [
+              "darkbrush.safetensors",
+              0.2
+            ],
+            "widgets_values_named": {
+              "lora_name": "Krea 2/styles/darkbrush.safetensors",
+              "strength_model": 0.2
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 10,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              420,
+              745
+            ],
+            "size": [
+              330,
+              120
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  8,
+                  37
+                ]
+              }
+            ],
+            "title": "Pass 1 negative prompt",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline"
+            },
+            "widgets_values": [
+              "text, watermark, duplicate boats, distorted sails"
+            ],
+            "widgets_values_named": {
+              "value": "text, watermark, duplicate boats, distorted sails"
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 11,
+            "type": "CLIPTextEncode",
+            "pos": [
+              800,
+              605
+            ],
+            "size": [
+              300,
+              100
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 50
+              },
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 46
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  14
+                ]
+              }
+            ],
+            "title": "Encode positive prompt",
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "text": ""
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 12,
+            "type": "CLIPTextEncode",
+            "pos": [
+              800,
+              745
+            ],
+            "size": [
+              300,
+              100
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 51
+              },
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  15
+                ]
+              }
+            ],
+            "title": "Encode negative prompt",
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "text": ""
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 13,
+            "type": "VAEEncode",
+            "pos": [
+              420,
+              605
+            ],
+            "size": [
+              330,
+              70
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "pixels",
+                "name": "pixels",
+                "type": "IMAGE",
+                "link": 45
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 54
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  16
+                ]
+              }
+            ],
+            "title": "Encode uploaded reference",
+            "properties": {
+              "Node name for S&R": "VAEEncode"
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 14,
+            "type": "KSampler",
+            "pos": [
+              1145,
+              605
+            ],
+            "size": [
+              245,
+              310
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 13
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 14
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 15
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 16
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 66
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  17
+                ]
+              }
+            ],
+            "title": "Sample · Raw",
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              24681357,
+              "fixed",
+              28,
+              3.5,
+              "euler",
+              "simple",
+              0.75
+            ],
+            "widgets_values_named": {
+              "seed": 24681357,
+              "control_after_generate": "fixed",
+              "steps": 28,
+              "cfg": 3.5,
+              "sampler_name": "euler",
+              "scheduler": "simple",
+              "denoise": 0.75
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          },
+          {
+            "id": 15,
+            "type": "VAEDecode",
+            "pos": [
+              1425,
+              605
+            ],
+            "size": [
+              190,
+              75
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 17
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 55
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  29
+                ]
+              }
+            ],
+            "title": "Decode Pass 1",
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "color": "#243649",
+            "bgcolor": "#314c6b",
+            "shape": 1
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 3,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 4,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 5,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 9,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 8,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 13,
+            "origin_id": 9,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 14,
+            "origin_id": 11,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 15,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 16,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 17,
+            "origin_id": 14,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 50,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 11,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 51,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 46,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 11,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 45,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 54,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 13,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 55,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 15,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 37,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 29,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 66,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 14,
+            "target_slot": 4,
+            "type": "INT"
+          }
+        ],
+        "extra": {}
+      },
+      {
+        "id": "388f04d0-b4f1-47fe-92fa-73e9053c2235",
+        "version": 1,
+        "state": {
+          "lastGroupId": 4,
+          "lastNodeId": 35,
+          "lastLinkId": 74,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Pass 2 · Krea 2 Turbo",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -163,
+            1191,
+            128,
+            128
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1710,
+            1201,
+            128,
+            108
+          ]
+        },
+        "inputs": [
+          {
+            "id": "95b03196-3532-4b83-ad03-4710b5e7c67c",
+            "name": "string_a",
+            "type": "STRING",
+            "linkIds": [
+              47
+            ],
+            "localized_name": "string_a",
+            "pos": [
+              51,
+              24
+            ]
+          },
+          {
+            "id": "3b40e541-32cc-4678-bc73-7726268e445b",
+            "name": "clip",
+            "type": "CLIP",
+            "linkIds": [
+              52,
+              53
+            ],
+            "localized_name": "clip",
+            "pos": [
+              51,
+              44
+            ]
+          },
+          {
+            "id": "9a6ec0f6-4c6c-4615-a2ff-cb97711bddcc",
+            "name": "pixels",
+            "type": "IMAGE",
+            "linkIds": [
+              65
+            ],
+            "localized_name": "pixels",
+            "pos": [
+              51,
+              64
+            ]
+          },
+          {
+            "id": "92b4d12e-a52c-47b9-b809-6556c5f4313f",
+            "name": "vae",
+            "type": "VAE",
+            "linkIds": [
+              56,
+              57
+            ],
+            "localized_name": "vae",
+            "pos": [
+              51,
+              84
+            ]
+          },
+          {
+            "id": "e7d46299-85d8-4936-8e6b-21f0eb4f7d45",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              74
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "a6d87547-5ea0-4a56-bdce-d2f8401a80fe",
+            "name": "STRING",
+            "type": "STRING",
+            "linkIds": [
+              38
+            ],
+            "localized_name": "STRING",
+            "pos": [
+              24,
+              24
+            ]
+          },
+          {
+            "id": "ec85104c-495e-418c-a81c-4a064d50b60b",
+            "name": "STRING_1",
+            "type": "STRING",
+            "linkIds": [
+              39
+            ],
+            "localized_name": "STRING_1",
+            "pos": [
+              24,
+              44
+            ]
+          },
+          {
+            "id": "26a3eb92-df72-4558-89b8-cfc319eead21",
+            "name": "IMAGE",
+            "type": "IMAGE",
+            "linkIds": [
+              35
+            ],
+            "localized_name": "IMAGE",
+            "pos": [
+              24,
+              64
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 16,
+            "type": "UNETLoader",
+            "pos": [
+              25,
+              1035
+            ],
+            "size": [
+              340,
+              100
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  18
+                ]
+              }
+            ],
+            "title": "Krea 2 Turbo · official FP8",
+            "properties": {
+              "Node name for S&R": "UNETLoader"
+            },
+            "widgets_values": [
+              "krea2_turbo_fp8_scaled.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "unet_name": "Krea 2/foundation/krea2_turbo_fp8_scaled.safetensors",
+              "weight_dtype": "default"
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 17,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              420,
+              1035
+            ],
+            "size": [
+              340,
+              100
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 18
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  19
+                ]
+              }
+            ],
+            "title": "Soft Watercolor · Krea style LoRA",
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
+            "widgets_values": [
+              "softwatercolor.safetensors",
+              0.45
+            ],
+            "widgets_values_named": {
+              "lora_name": "Krea 2/styles/softwatercolor.safetensors",
+              "strength_model": 0.45
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 18,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              810,
+              1035
+            ],
+            "size": [
+              340,
+              100
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 19
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  20
+                ]
+              }
+            ],
+            "title": "Rainy Window · Krea style LoRA",
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
+            "widgets_values": [
+              "rainywindow.safetensors",
+              0.2
+            ],
+            "widgets_values_named": {
+              "lora_name": "Krea 2/styles/rainywindow.safetensors",
+              "strength_model": 0.2
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 19,
+            "type": "LoraLoaderModelOnly",
+            "pos": [
+              1200,
+              1035
+            ],
+            "size": [
+              340,
+              100
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 20
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  30
+                ]
+              }
+            ],
+            "title": "Dark Brush · Krea style LoRA",
+            "properties": {
+              "Node name for S&R": "LoraLoaderModelOnly"
+            },
+            "widgets_values": [
+              "darkbrush.safetensors",
+              0.15
+            ],
+            "widgets_values_named": {
+              "lora_name": "Krea 2/styles/darkbrush.safetensors",
+              "strength_model": 0.15
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 20,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              25,
+              1160
+            ],
+            "size": [
+              350,
+              130
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  22
+                ]
+              }
+            ],
+            "title": "Refinement instruction",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline"
+            },
+            "widgets_values": [
+              "Refine the watercolor paper texture and soften the distant shoreline. Preserve the boat, composition and muted color palette."
+            ],
+            "widgets_values_named": {
+              "value": "Refine the watercolor paper texture and soften the distant shoreline. Preserve the boat, composition and muted color palette."
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 21,
+            "type": "StringConcatenate",
+            "pos": [
+              25,
+              1335
+            ],
+            "size": [
+              350,
+              170
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "string_a",
+                "name": "string_a",
+                "type": "STRING",
+                "widget": {
+                  "name": "string_a"
+                },
+                "link": 47
+              },
+              {
+                "localized_name": "string_b",
+                "name": "string_b",
+                "type": "STRING",
+                "widget": {
+                  "name": "string_b"
+                },
+                "link": 22
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  23,
+                  38
+                ]
+              }
+            ],
+            "title": "Enhanced prompt + refinement",
+            "properties": {
+              "Node name for S&R": "StringConcatenate"
+            },
+            "widgets_values": [
+              "",
+              "",
+              "\n"
+            ],
+            "widgets_values_named": {
+              "string_a": "",
+              "string_b": "",
+              "delimiter": "\n"
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 22,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              420,
+              1300
+            ],
+            "size": [
+              330,
+              120
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  25,
+                  39
+                ]
+              }
+            ],
+            "title": "Pass 2 negative prompt · CFG 1",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline"
+            },
+            "widgets_values": [
+              "text, watermark, oversharpened edges"
+            ],
+            "widgets_values_named": {
+              "value": "text, watermark, oversharpened edges"
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 23,
+            "type": "CLIPTextEncode",
+            "pos": [
+              800,
+              1160
+            ],
+            "size": [
+              300,
+              100
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 52
+              },
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 23
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  31
+                ]
+              }
+            ],
+            "title": "Encode positive prompt",
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "text": ""
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 24,
+            "type": "CLIPTextEncode",
+            "pos": [
+              800,
+              1300
+            ],
+            "size": [
+              300,
+              100
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 53
+              },
+              {
+                "localized_name": "text",
+                "name": "text",
+                "type": "STRING",
+                "widget": {
+                  "name": "text"
+                },
+                "link": 25
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  32
+                ]
+              }
+            ],
+            "title": "Encode negative prompt",
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "widgets_values_named": {
+              "text": ""
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 25,
+            "type": "VAEEncode",
+            "pos": [
+              420,
+              1160
+            ],
+            "size": [
+              330,
+              70
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "pixels",
+                "name": "pixels",
+                "type": "IMAGE",
+                "link": 65
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 56
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  33
+                ]
+              }
+            ],
+            "title": "Encode Pass 1 image",
+            "properties": {
+              "Node name for S&R": "VAEEncode"
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 26,
+            "type": "KSampler",
+            "pos": [
+              1145,
+              1160
+            ],
+            "size": [
+              245,
+              310
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 30
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 31
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 32
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 33
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 74
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  34
+                ]
+              }
+            ],
+            "title": "Refine · Turbo",
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              24681357,
+              "fixed",
+              8,
+              1,
+              "euler",
+              "simple",
+              0.45
+            ],
+            "widgets_values_named": {
+              "seed": 24681357,
+              "control_after_generate": "fixed",
+              "steps": 8,
+              "cfg": 1,
+              "sampler_name": "euler",
+              "scheduler": "simple",
+              "denoise": 0.45
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          },
+          {
+            "id": 27,
+            "type": "VAEDecode",
+            "pos": [
+              1425,
+              1160
+            ],
+            "size": [
+              190,
+              75
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 34
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 57
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  35
+                ]
+              }
+            ],
+            "title": "Decode final image",
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            },
+            "color": "#493a25",
+            "bgcolor": "#664e2e",
+            "shape": 1
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 18,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 19,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 20,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 22,
+            "origin_id": 20,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 23,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 25,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": 24,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 30,
+            "origin_id": 19,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 31,
+            "origin_id": 23,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 32,
+            "origin_id": 24,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 33,
+            "origin_id": 25,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 34,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 47,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 52,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 23,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 53,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 24,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 65,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 25,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 56,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 25,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 57,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 27,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 38,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 39,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 35,
+            "origin_id": 27,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 74,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 26,
+            "target_slot": 4,
+            "type": "INT"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.5,
+      "scale": 0.83,
       "offset": [
-        160,
-        225
+        75,
+        110
       ]
-    }
+    },
+    "frontendVersion": "1.59.15"
   },
-  "version": 0.4
+  "version": 0.4,
+  "seed_widgets": {
+    "34": 1,
+    "35": 1
+  }
 }
