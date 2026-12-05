@@ -7,7 +7,7 @@ The [How It Works workflow](workflows/krea2-civitai-demo.json) takes an uploaded
 1. Install this repository and [SeeSee Civitai Metadata](https://github.com/seesee75-commits/ComfyUI-SeeSee-Civitai-Metadata) in ComfyUI's `custom_nodes` directory. The saver uses SeeSee's graph tracer and PNG writer. The demo targets ComfyUI 0.47.0 and SeeSee commit `46f15c3dc563412f9f86cbc062059d93d195616e`.
 2. Provide the `LlamaCppChat` node from the MSI32GB setup and a vision model available to its llama.cpp router. The demo selects `joycaption-q4`. If your router uses another alias, select it in the **Enhance prompt from reference** node. The image stays in your ComfyUI and llama.cpp setup. The llama.cpp node is a separate dependency and needs to be provisioned on a fresh install.
 3. Install the weights below. Use the ComfyUI loader dropdowns to select the files if your model library uses nested folders.
-4. Import the workflow. In **Upload reference image**, choose the [sample sailboat image](docs/assets/krea2-demo-reference.png) or upload your own. Queue the workflow.
+4. Import the workflow. In **Reference & prompt enhancement**, upload and select the [generated sailboat reference](docs/assets/krea2-demo-generated-reference.png). The [original illustration](docs/assets/krea2-demo-reference.png) is also available as an alternate input. Queue the workflow.
 5. Read the four capture panels, then use the final PNG from `ComfyUI/output/Civitai/` for Civitai.
 
 | Model directory | File | Source |
@@ -23,6 +23,8 @@ The [How It Works workflow](workflows/krea2-civitai-demo.json) takes an uploaded
 The built-in `CLIPLoader` uses type `krea2`. The vision model delivers prompt text. The Krea text encoder turns that text into the conditioning expected by both Krea diffusion models. Both passes use the same three official style LoRAs, with separate model strengths.
 
 ## What the canvas displays
+
+The main canvas shows three subgraphs, the final image, and four metadata readouts. Use **Enter subgraph** to inspect the underlying nodes. The top-level boxes are pinned with 5 px gaps for screenshots.
 
 | Panel | Captured data |
 | --- | --- |
