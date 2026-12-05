@@ -2,6 +2,47 @@
 
 The [How It Works workflow](workflows/krea2-civitai-demo.json) takes an uploaded image, gets an enhanced prompt from a vision model, and runs two Krea 2 image-to-image passes. It saves a PNG with Civitai-readable generation parameters and displays the captured data on the ComfyUI canvas.
 
+## Workflow diagram
+
+```mermaid
+flowchart TB
+    subgraph reference["Reference and prompt enhancement"]
+        upload["Upload generated reference PNG"] --> resize["Resize to 1024 × 1024"]
+        resize --> caption["JoyCaption via llama.cpp"]
+        encoders["Shared Krea 2 text encoder and Qwen Image VAE"]
+    end
+
+    subgraph first["Pass 1 · Krea 2 Raw"]
+        prompt1["Enhanced prompt and Pass 1 negative prompt"] --> raw["Krea 2 Raw with three style LoRAs"]
+        raw --> image1["Decode Pass 1 image"]
+    end
+
+    subgraph second["Pass 2 · Krea 2 Turbo"]
+        prompt2["Enhanced prompt plus refinement instructions<br/>and Pass 2 negative prompt"] --> turbo["Krea 2 Turbo with three style LoRAs"]
+        turbo --> image2["Decode final image"]
+    end
+
+    resize -->|Encode reference image| raw
+    caption --> prompt1
+    caption --> prompt2
+    encoders -.-> raw
+    encoders -.-> turbo
+    image1 -->|Re-encode Pass 1 image| turbo
+
+    subgraph export["Final PNG and captured data"]
+        saver["Civitai saver"] --> png["Final PNG with embedded parameters"]
+        saver --> summaries["Enhancer, Pass 1, and Pass 2 readouts"]
+        png --> readback["Exact parameters read from the PNG"]
+    end
+
+    image2 --> saver
+    caption -.->|Enhancer report| saver
+    prompt1 -.->|Pass 1 prompt pair| saver
+    prompt2 -.->|Pass 2 prompt pair| saver
+```
+
+See the [generated output and recorded data](docs/generated-output.md) for the values captured in the demo run.
+
 ## Run the demo
 
 1. Install this repository and [SeeSee Civitai Metadata](https://github.com/seesee75-commits/ComfyUI-SeeSee-Civitai-Metadata) in ComfyUI's `custom_nodes` directory. The saver uses SeeSee's graph tracer and PNG writer. The demo targets ComfyUI 0.47.0 and SeeSee commit `46f15c3dc563412f9f86cbc062059d93d195616e`.
