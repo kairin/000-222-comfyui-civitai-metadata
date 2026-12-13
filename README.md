@@ -64,6 +64,8 @@ The main canvas shows three subgraphs, the final image, and four metadata readou
 
 The saver uses the executed graph for resource names and sampler settings. It embeds the actual prompt strings sent to the encoders. A resource appears in Civitai's resource list only if Civitai can match the file hash to an indexed version. Prompt enhancement and per-pass LoRA strengths are also available as additional fields in the PNG. Workflow embedding is off by default. Enable **embed_workflow** to embed the native ComfyUI graph and execution prompt as well.
 
+**Save Image (Civitai Export)** uses the traced process when available and falls back to the `txt2img` export label. If the sampler trace is unavailable, the PNG contains its dimensions and a minimal Civitai record. `Steps: 0` is the compatibility marker required by the parser and is paired with `Sampler trace: unavailable`.
+
 The workflow includes two custom node dependencies, `LlamaCppChat` and the saver in this repo. It uses ComfyUI's built-in nodes for the rest of the canvas and calls SeeSee from the saver.
 
 ## Verified demo run
