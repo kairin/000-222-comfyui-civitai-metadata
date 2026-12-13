@@ -20,6 +20,55 @@ def metadata_modules():
     raise RuntimeError("Install ComfyUI-SeeSee-Civitai-Metadata before using this saver.")
 
 
+def process_label(graph, sampler_id):
+    inputs = graph.inputs(sampler_id) if sampler_id is not None else {}
+    for name in ("latent_image", "latent", "samples", "image", "images", "pixels"):
+        link = inputs.get(name)
+        if isinstance(link, (list, tuple)) and len(link) == 2:
+            if graph.class_type(str(link[0])) in {"VAEEncode", "VAEEncodeForInpaint"}:
+                return "img2img"
+            break
+    return "txt2img"
+
+
+def minimal_record(width, height):
+    # Civitai only reads this PNG parameters format when a Steps field is present.
+    return (
+        f"\nNegative prompt: \nSteps: 0, Size: {width}x{height}, Generator: ComfyUI, "
+        "process: txt2img, Sampler trace: unavailable"
+    )
+
+
+def has_single_image_lineage(graph, node_id):
+    seen = set()
+    while node_id not in seen:
+        seen.add(node_id)
+        parents = set()
+        for value in graph.inputs(node_id).values():
+            if isinstance(value, (list, tuple)) and len(value) == 2 and isinstance(value[1], int):
+                source = str(value[0])
+                if graph.node(source) and graph.output_type(source, value[1]) in {"IMAGE", "LATENT", "*", None}:
+                    parents.add((source, value[1]))
+        if len(parents) > 1:
+            return False
+        if not parents:
+            return True
+        node_id, _ = parents.pop()
+    return False
+
+
+def final_record(saver, node_id, dynprompt, prompt, width, height):
+    adapter = saver._ComfyAdapter(dynprompt, prompt)
+    graph = saver.Graph(adapter.get_node, adapter.get_runtime, adapter.get_class, adapter.find_file)
+    if not has_single_image_lineage(graph, str(node_id)):
+        return minimal_record(width, height)
+    generation = saver.trace(graph, str(node_id))
+    if generation is None:
+        return minimal_record(width, height)
+    parameters = saver.build_parameters(generation, width, height, adapter.resource_info)
+    return f"{parameters}, process: {process_label(graph, generation.base.node_id)}"
+
+
 def parameters_for_image(saver, fmt, node_id, dynprompt, prompt, size, texts, caption_report):
     adapter = saver._ComfyAdapter(dynprompt, prompt)
     graph = saver.Graph(adapter.get_node, adapter.get_runtime, adapter.get_class, adapter.find_file)
@@ -63,13 +112,7 @@ def parameters_for_image(saver, fmt, node_id, dynprompt, prompt, size, texts, ca
         f"Refiner sampler: {fmt.quote(fmt.sampler_label(refiner.sampler))}",
         f"Refiner schedule type: {fmt.quote(fmt.scheduler_label(refiner.scheduler))}",
     ]
-    latent = graph.inputs(base.node_id).get("latent_image")
-    if isinstance(latent, (list, tuple)) and len(latent) == 2:
-        source = graph.class_type(str(latent[0]))
-        if source in {"VAEEncode", "VAEEncodeForInpaint"}:
-            extra.append("process: img2img")
-        elif source in {"EmptyLatentImage", "EmptySD3LatentImage", "EmptyQwenImageLatent"}:
-            extra.append("process: txt2img")
+    extra.append(f"process: {process_label(graph, base.node_id)}")
     enhancer = ""
     if caption_report:
         report = json.loads(caption_report)
@@ -143,8 +186,8 @@ class CivitaiTwoPassSave:
             )
         except Exception:
             log.exception("Could not trace Civitai metadata for saver %s", unique_id)
-            parameters = ""
-            panels = ("Civitai metadata unavailable. Check the ComfyUI server log.",) * 3
+            parameters = minimal_record(width, height)
+            panels = ("Sampler metadata unavailable. The PNG contains a minimal Civitai record.",) * 3
 
         writer = saver.SeeSeeCivitaiSaveImage()
         writer._build = lambda *_: parameters
@@ -163,5 +206,47 @@ class CivitaiTwoPassSave:
         return {"ui": result["ui"], "result": (*panels, "\n\n".join(summaries))}
 
 
-NODE_CLASS_MAPPINGS = {"CivitaiTwoPassSave": CivitaiTwoPassSave}
-NODE_DISPLAY_NAME_MAPPINGS = {"CivitaiTwoPassSave": "Save Two-Pass Image (Civitai Metadata)"}
+class CivitaiWorkflowSave:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {
+            "required": {
+                "images": ("IMAGE",),
+                "filename_prefix": ("STRING", {"default": "ComfyUI"}),
+                "embed_workflow": ("BOOLEAN", {"default": True}),
+            },
+            "hidden": {
+                "prompt": "PROMPT", "extra_pnginfo": "EXTRA_PNGINFO",
+                "unique_id": "UNIQUE_ID", "dynprompt": "DYNPROMPT",
+            },
+        }
+
+    RETURN_TYPES = ("IMAGE", "STRING")
+    RETURN_NAMES = ("images", "parameters")
+    FUNCTION = "save_images"
+    OUTPUT_NODE = True
+    CATEGORY = "image"
+
+    def save_images(self, images, filename_prefix="ComfyUI", embed_workflow=True,
+                    prompt=None, extra_pnginfo=None, unique_id=None, dynprompt=None):
+        saver, _ = metadata_modules()
+        height, width = images.shape[1:3]
+        try:
+            parameters = final_record(saver, unique_id, dynprompt, prompt, width, height)
+        except Exception:
+            log.exception("Could not trace Civitai metadata for saver %s", unique_id)
+            parameters = minimal_record(width, height)
+        writer = saver.SeeSeeCivitaiSaveImage()
+        writer._build = lambda *_: parameters
+        return writer.save_images(images, filename_prefix, embed_workflow, prompt,
+                                  extra_pnginfo, unique_id, dynprompt)
+
+
+NODE_CLASS_MAPPINGS = {
+    "CivitaiTwoPassSave": CivitaiTwoPassSave,
+    "CivitaiWorkflowSave": CivitaiWorkflowSave,
+}
+NODE_DISPLAY_NAME_MAPPINGS = {
+    "CivitaiTwoPassSave": "Save Two-Pass Image (Civitai Metadata)",
+    "CivitaiWorkflowSave": "Save Image (Civitai Export)",
+}
